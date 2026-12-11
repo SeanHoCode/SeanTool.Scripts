@@ -1,4 +1,4 @@
-function Backup-FileByTemp {
+﻿function Backup-FileByTemp {
     <#
     .SYNOPSIS
         依據暫存目錄結構進行檔案備份與結果紀錄
@@ -27,7 +27,7 @@ function Backup-FileByTemp {
         Backup-FileByTemp @pathMappingParams
 
     .NOTES
-        此函式內部依賴 Get-BackupPathMapping、Copy-File 與 New-CopyResult 三個自定義函式進行作業
+        相依：同檔案函式 Get-BackupPathMapping、Copy-File 與 New-CopyResult。
         此函式適合小於10000個檔案或檔案總大小小於10GB的備份任務，若檔案數量過多，建議改用robocopy備份整個目錄
     #>
     param (
@@ -284,6 +284,9 @@ function New-CopyResult {
         }
 
         New-CopyResult @copyResultParams
+
+    .NOTES
+        相依：同檔案函式 Get-FormattedLines。
     #>
     param (
         [object[][]]$SuccessFileList,
@@ -375,6 +378,9 @@ function Get-FolderFileTree {
 
     .EXAMPLE
         Get-FolderFileTree -TargetFolder "D:\Project" -OutputFilePath ".\project_tree.txt"
+
+    .NOTES
+        相依：同檔案函式 Get-FolderTreeStructure。
     #>
     param (
         [string]$TargetFolder = ".",
@@ -489,6 +495,9 @@ function Get-FolderFileList {
 
     .EXAMPLE
         Get-FolderFileList -TargetFolder "C:\Docs" -OutputFilePath ".\FileInventory.csv" -PathOnly
+
+    .NOTES
+        相依：同檔案函式 Get-FolderFileListItems。
     #>
     param (
         [string]$TargetFolder = ".",
@@ -879,6 +888,9 @@ function Get-DiskUsage {
 
     .EXAMPLE
     Get-DiskUsage -TargetFolder "D:\" | Export-Csv -Path "D:\Report.csv" -NoTypeInformation -Encoding UTF8
+
+    .NOTES
+    相依：函式內部定義的遞迴函式 Get-DirectorySizeInternal。
     #>
     [CmdletBinding()]
     param (

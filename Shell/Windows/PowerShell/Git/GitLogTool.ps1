@@ -52,6 +52,9 @@ function Get-GitCommitShaInRange {
 
     .EXAMPLE
         $ShaList = Get-GitCommitShaInRange -RepoPath "C:\Projects\MyRepo" -Base "master" -Target "develop" -EndDate ([datetime]'2026-08-12 23:59:59')
+
+    .NOTES
+        相依：Git CLI（git.exe），需可由 PATH 呼叫；同檔案函式 Get-GitBranchRange。
     #>
     [CmdletBinding()]
     param (
@@ -92,6 +95,9 @@ function Get-GitCommitSubjectBySha {
     .EXAMPLE
         $ShaList = Get-GitCommitShaInRange -RepoPath $RepoPath -Base "master" -Target "develop"
         Get-GitCommitSubjectBySha -RepoPath $RepoPath -Sha $ShaList
+
+    .NOTES
+        相依：Git CLI（git.exe），需可由 PATH 呼叫。
     #>
     [CmdletBinding()]
     param (
@@ -149,6 +155,9 @@ function Get-GitDiffFiles {
     .EXAMPLE
         $ShaList = Get-GitCommitShaInRange -RepoPath $RepoPath -Base "master" -Target "develop"
         $files = Get-GitDiffFiles -Sha $ShaList -RepoPath $RepoPath -FormatOutputPath:$false
+
+    .NOTES
+        相依：Git CLI（git.exe），需可由 PATH 呼叫。
     #>
     [CmdletBinding()]
     param (
@@ -229,6 +238,7 @@ function Get-GitDiffFilesSimple {
 
     .NOTES
         函式會自動將 [Console]::OutputEncoding 設為 UTF8，以支援包含中文檔名的路徑
+        相依：Git CLI（git.exe），需可由 PATH 呼叫。
     #>
     [CmdletBinding()]
     param (
@@ -300,6 +310,9 @@ function Get-GitDiffFilesExact {
     .EXAMPLE
         $ShaList = @("CommitA_SHA", "CommitB_SHA", "CommitD_SHA") # 故意跳過 CommitC
         $files = Get-GitDiffFilesExact -Sha $ShaList -RepoPath $RepoPath
+
+    .NOTES
+        相依：Git CLI（git.exe），需可由 PATH 呼叫。
     #>
     [CmdletBinding()]
     param (
@@ -381,6 +394,9 @@ function Get-GitDiffCommitTitle {
     .EXAMPLE
         Get-GitDiffCommitTitle -RepoPath "C:\Projects\MyRepo" -SourceBranch "develop" -TargetBranch "master"
         # 回傳 develop 分支相對於 master 分支的 Commit 標題差異
+
+    .NOTES
+        相依：Git CLI（git.exe），需可由 PATH 呼叫。
     #>
     [CmdletBinding()]
     param (

@@ -1,11 +1,11 @@
-$Script:MSBuild = "C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Current\Bin\MSBuild.exe"
+﻿$Script:MSBuild = "C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Current\Bin\MSBuild.exe"
 
 function Invoke-DebugProjectBuild {
     <#
         .SYNOPSIS
             建置專案(debug)
         .DESCRIPTION
-            使用 MSBuild 建置指定的解決方案，並設定為 Debug 模式和 Any CPU 平台
+            使用 MSBuild 先還原套件再建置指定的解決方案，並設定為 Debug 模式和 Any CPU 平台
         .PARAMETER SolutionFolderPath
             指定解決方案所在的資料夾路徑
         .PARAMETER SolutionName
@@ -18,6 +18,9 @@ function Invoke-DebugProjectBuild {
             $solutionName = "MyProject.sln"
 
             Invoke-DebugProjectBuild -SolutionFolderPath $solutionFolderPath -SolutionName $solutionName -MSBuildPath $msBuildPath
+
+        .NOTES
+            相依：MSBuild.exe；未指定 MSBuildPath 時使用 VS 2022 Community 預設路徑。
     #>
     [CmdletBinding()]
     param (
@@ -32,7 +35,7 @@ function Invoke-DebugProjectBuild {
         $solutionPath = Join-Path $SolutionFolderPath $SolutionName
 
         # 建置專案(debug)
-        & $msBuildPath "$solutionPath" /p:Configuration=Debug /p:Platform="Any CPU"
+        & $msBuildPath "$solutionPath" /restore /p:Configuration=Debug /p:Platform="Any CPU"
 
         Pop-Location
     }
@@ -43,7 +46,7 @@ function Publish-Project {
         .SYNOPSIS
             發佈專案
         .DESCRIPTION
-            使用 MSBuild 發佈指定的解決方案，並使用指定的發佈設定檔
+            使用 MSBuild 先還原套件再發佈指定的解決方案，並使用指定的發佈設定檔
         .PARAMETER SolutionFolderPath
             指定解決方案所在的資料夾路徑
         .PARAMETER SolutionName
@@ -59,6 +62,9 @@ function Publish-Project {
             $publishProfile = "Release"
 
             Publish-Project -SolutionFolderPath $solutionFolderPath -SolutionName $solutionName -PublishProfile $publishProfile
+
+        .NOTES
+            相依：MSBuild.exe；未指定 MSBuildPath 時使用 VS 2022 Community 預設路徑。
     #>
     [CmdletBinding()]
     param (
@@ -76,7 +82,7 @@ function Publish-Project {
         # 發佈專案
         # DeployOnBuild=true: 告訴 MSBuild 在編譯完後接著執行部署動作
         # PublishProfile: 指定你的 .pubxml 檔案名稱（不需要副檔名）(位於:Properties\PublishProfiles)
-        & $msBuildPath "$solutionPath" /p:Configuration=Release /p:DeployOnBuild=true /p:PublishProfile="$PublishProfile"
+        & $msBuildPath "$solutionPath" /restore /p:Configuration=Release /p:DeployOnBuild=true /p:PublishProfile="$PublishProfile"
 
         Pop-Location
     }

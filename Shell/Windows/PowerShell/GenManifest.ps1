@@ -1,4 +1,4 @@
-. "$PSScriptRoot\System\PSCommonTool.ps1"
+﻿. "$PSScriptRoot\System\PSCommonTool.ps1"
 
 $ErrorActionPreference = 'Stop'
 

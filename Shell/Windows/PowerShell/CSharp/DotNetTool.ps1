@@ -1,4 +1,4 @@
-function Invoke-ProjectPack {
+﻿function Invoke-ProjectPack {
     <#
     .SYNOPSIS
         批次將指定的專案編譯並封裝為 NuGet 套件 (.nupkg)
@@ -28,6 +28,7 @@ function Invoke-ProjectPack {
 
     .NOTES
         如果專案未設定 package 相關資訊，則會使用預設值來生成 .nupkg 包
+        相依：.NET SDK 提供的 dotnet CLI，需可由 PATH 呼叫。
     #>
     param (
         [Parameter(Mandatory = $true)] [array]$ProjectFullPaths,
@@ -118,6 +119,8 @@ function Publish-NuGetPackage {
         }
 
     .NOTES
+        相依：.NET SDK 提供的 dotnet CLI，需可由 PATH 呼叫。
+
         當使用 Personal Access Token (PAT) 推送套件時，套件預設會發佈到「帳號全域」底下，而不會顯示在特定的 Repository 頁面中
         (這與在 GitHub Actions 中使用綁定 Repo 的 GITHUB_TOKEN 行為不同)
 

@@ -1,4 +1,4 @@
-Push-Location $PSScriptRoot
+﻿Push-Location $PSScriptRoot
 
 git submodule update --remote --recursive
 

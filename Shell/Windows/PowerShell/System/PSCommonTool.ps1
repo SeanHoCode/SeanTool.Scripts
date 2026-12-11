@@ -1,4 +1,4 @@
-function Get-PowerShellScripts {
+﻿function Get-PowerShellScripts {
     <#
     .SYNOPSIS
         自動掃描 PowerShell 原始碼，更新 SeanTool.Powershell.psd1 的 FunctionsToExport 與 NestedModules
@@ -236,6 +236,9 @@ function New-ModuleManifestFile {
 
     .EXAMPLE
         New-ModuleManifestFile -ManifestPath "C:\Repo\MyModule\MyModule.psd1" -Author "Sean" -Description "My module" -Version "1.0.0"
+
+    .NOTES
+        相依：PowerShellGet 模組提供的 Update-ModuleManifest。
     #>
     [CmdletBinding()]
     param(
